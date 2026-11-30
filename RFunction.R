@@ -32,7 +32,7 @@ rFunction <- function(data, isopleth_levels, show_error = TRUE) {
     )
   )
 
-  occu <- occurrence(telemetry, models)
+  occu <- occurrence_each(telemetry, models, elapsed)
   logger.info(paste0("Occurrence distributions estimated after ", elapsed()))
 
   # Occurrence contour polygon artifact for all animal/level combinations
@@ -95,6 +95,32 @@ rFunction <- function(data, isopleth_levels, show_error = TRUE) {
   list(model = models, uds = occu, data = data[[2]])
 }
 
+# Calculate occurrence distributions for animals one at a time. `occurrence()`
+# is memory-intensive, so running all animals at once can exceed the MoveApps
+# container's allocated memory. This is a bit easier on memory so helps to avoid
+# this issue. Because animals are calculated one-by-one, they are calculated on
+# their own grids. This means output rasters may need to be aligned/resampled
+# to be used together. Polygons in distribution contours are comparable and
+# have the same output CRS.
+occurrence_each <- function(telemetry, models, elapsed) {
+  # This check is also run in `occurrence()` when running on all animals at once
+  if (length(ctmm::projection(telemetry)) > 1) {
+    stop("Data not in single coordinate system.", call. = FALSE)
+  }
+
+  n <- length(telemetry)
+  occu <- vector("list", n)
+  names(occu) <- names(telemetry)
+
+  for (i in seq_len(n)) {
+    occu[[i]] <- occurrence(telemetry[[i]], models[[i]])
+    logger.info(
+      paste0("Animal ", i, " of ", n, " (", names(telemetry)[i], ") done after ", elapsed())
+    )
+  }
+
+  occu
+}
 
 # Convert isopleth level setting (comma delimited string) into a sorted
 # vector of unique numbers. Stops with a message if any value is not a number

@@ -148,7 +148,9 @@ may take some time.
 ### Technical details
 The occurrence distributions are calculated with [`ctmm::occurrence()`][1],
 with the function's default settings. Each animal's occurrence distribution
-is based on its own fitted model.
+is based on its own fitted model. To limit memory use, the animals are
+processed one at a time. This means that each animal's raster has its own grid
+(cell size and extent) rather than one grid shared by all animals.
 
 The contours are calculated with `ctmm::SpatialPolygonsDataFrame.UD()` at each
 isopleth level. The rasters are written with ctmm's `writeRaster()` method for
