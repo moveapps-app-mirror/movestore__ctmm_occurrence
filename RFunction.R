@@ -3,7 +3,7 @@ library(ctmm)
 library(sf)
 library(leaflet)
 
-rFunction <- function(data, isopleth_levels) {
+rFunction <- function(data, isopleth_levels, show_error = TRUE) {
   lvls <- parse_levels(isopleth_levels)
 
   models <- data[[1]]
@@ -51,7 +51,7 @@ rFunction <- function(data, isopleth_levels) {
   )
 
   logger.info("Writing plots (occurrence_plots.pdf)")
-  write_pdf(appArtifactPath("occurrence_plots.pdf"), telemetry, occu, lvls)
+  write_pdf(appArtifactPath("occurrence_plots.pdf"), telemetry, occu, lvls, show_error)
 
   logger.info("Writing interactive map (occurrence_map.html)")
   write_map(appArtifactPath("occurrence_map.html"), contours, names(occu), lvls)
@@ -238,7 +238,7 @@ level_legend <- function(levels) {
 # PDF summary artifact. One page per isopleth level with all animals together,
 # then one page per animal with all levels overlaid onto its occurrence
 # density gradient.
-write_pdf <- function(file, telemetry, occu, levels) {
+write_pdf <- function(file, telemetry, occu, levels, show_error = TRUE) {
   animal_cols <- animal_colors(length(occu))
   plot_mar <- c(5.1, 4.1, 4.1, 2.1)
 
@@ -250,7 +250,8 @@ write_pdf <- function(file, telemetry, occu, levels) {
     par(mar = plot_mar)
     plot(telemetry, UD = occu, level.UD = level,
          col = grDevices::adjustcolor(animal_cols, alpha.f = 0.4),
-         col.UD = animal_cols, col.level = animal_cols, col.grid = NA)
+         col.UD = animal_cols, col.level = animal_cols, col.grid = NA,
+         error = show_error, pch = 20)
     title(paste0("All animals: ", level * 100, "% occurrence distribution"))
     animal_legend(names(occu), animal_cols)
   }
@@ -263,7 +264,7 @@ write_pdf <- function(file, telemetry, occu, levels) {
     # single level draws the circles as in any standard ctmm plot.
     plot(telemetry[[id]], UD = occu[[id]], level.UD = levels, col = NA, error = FALSE,
          col.UD = "grey45", col.level = contour_colors(length(levels)), lwd.level = 2)
-    plot(telemetry[[id]], col = "black", add = TRUE)
+    plot(telemetry[[id]], col = "black", error = show_error, pch = 20, add = TRUE)
     title(id)
     level_legend(levels)
   }

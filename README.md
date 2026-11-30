@@ -89,7 +89,10 @@ requested isopleth levels.
 
 `occurrence_plots.pdf`: static plots of the occurrence distributions,
 including an overall plot with all animals for each isopleth level as well as
-plots for each animal individually.
+plots for each animal individually. If **Show location error in plots** is
+checked, then points will be sized relative to their location error (if the data
+contain location error information). Otherwise, points will be drawn a single
+consistent size.
 
 `occurrence.gpkg`: a GeoPackage with the occurrence distribution contours of
 all animals as polygons, with one feature per animal and isopleth level (a
@@ -116,6 +119,13 @@ value gives the smallest area in which the animal had the given probability of
 being present during the tracking period. For instance, 0.95 gives the area
 within which the animal was 95% likely to have been present during the
 tracking period. Defaults to `0.95`.
+
+**Show location error in plots (`show_error`):** If checked, each location in
+`occurrence_plots.pdf` is drawn as a circle sized relative to its location
+error. This only has an effect if the tracking data contain location error
+information. Uncheck to draw plain points instead, which can make the
+occurrence distribution contours easier to see when the error circles are
+large. By default location error is shown, if available.
 
 ### Changes in output data
 The App adds the occurrence distribution of each animal to the input data (see
