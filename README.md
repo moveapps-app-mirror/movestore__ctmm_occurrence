@@ -63,10 +63,21 @@ The App needs a fitted movement model for each animal. Unlike the home range
 Apps, it does not require range-resident behavior.
 
 ### Input type
-`ctmm mdl wth dt`
+`ctmm mdl wth dt`: a list with two elements, as produced by the *Fit a
+Continuous-Time Movement Model (ctmm)* App:
+
+1. `model`: a list containing the selected `ctmm` model for each animal.
+2. `data`: the tracking data (an object of type `telemetry.list`).
+
 
 ### Output type
-`ctmm ud with data`
+`ctmm ud with data`: a list with three elements:
+
+1. `model`: the list of `ctmm` models from the input.
+2. `uds`: a list containing the occurrence distribution (an object of class
+   `UD`) for each animal.
+3. `data`: the tracking data from the input (an object of type
+   `telemetry.list`).
 
 ### Artefacts
 The contours, plots and map are created for each isopleth level given in the
