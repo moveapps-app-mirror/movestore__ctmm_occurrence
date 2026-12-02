@@ -1,4 +1,4 @@
-# Estimate Occurrence Distribution (Kriging)
+# Occurrence Distribution (Kriging)
 
 MoveApps
 
@@ -9,16 +9,15 @@ GitHub repository: https://github.com/movestore/ctmm_occurrence
 </p>
 
 ## Description
-Use a fitted continuous-time movement model (CTMM) to estimate the occurrence
-distribution for each of a set of tracked animals using Kriging, with contours
-at one or more isopleth levels.
+Estimate the occurrence distribution for each of a set of tracked animals using Kriging, 
+with contours at one or more isopleth levels.
 
 ## Documentation
 An occurrence distribution describes where an animal may have been during the
 period it was tracked. The ctmm package uses Kriging to estimate the occurrence
-distribution. The fitted movement model for each animal is used to infer the
-most likely path between the recorded locations along with the uncertainty
-around that path.
+distribution. The continuous-time movement model (CTMM) fitted to each animal
+is used to infer the most likely path between the recorded locations along with
+the uncertainty around that path.
 
 When recorded locations are dense, the occurrence distribution fits closely
 to the recorded locations. When they are sparse, the possible paths the animal
@@ -41,7 +40,7 @@ Workflow.
 
 Note that the occurrence distribution is a distinct concept from the
 range distribution estimated by the
-*Autocorrelated Kernel Density Estimate (aKDE)* App. The home range estimate
+*Autocorrelated Kernel Density Estimate (AKDE)* App. The home range estimate
 attempts to describe the space an animal uses over the long term. The occurrence
 distribution, on the other hand, attempts to describe where an animal may
 have actually been during the observation period itself.
@@ -64,19 +63,10 @@ The App needs a fitted movement model for each animal. Unlike the home range
 Apps, it does not require range-resident behavior.
 
 ### Input type
-`ctmm model with data`: a list with two elements:
-
-1. `model`: a list containing the selected `ctmm` model for each animal.
-2. `data`: the tracking data (an object of type `telemetry.list`).
+`ctmm mdl wth dt`
 
 ### Output type
-`ctmm ud with data`: a list with three elements:
-
-1. `model`: the list of `ctmm` models from the input.
-2. `uds`: a list containing the occurrence distribution (an object of class
-   `UD`) for each animal.
-3. `data`: the tracking data from the input (an object of type
-   `telemetry.list`).
+`ctmm ud with data`
 
 ### Artefacts
 The contours, plots and map are created for each isopleth level given in the
@@ -101,15 +91,13 @@ feature may consist of multiple polygons). It contains the following columns:
   - `level`: the isopleth level.
   - `name`: the contour name given by `ctmm`, e.g. "Cilla 95% est".
 
-The coordinates are in the local map projection that ctmm uses for the
-tracking data.
+If the input data are in geographic coordinates (lat/lon), than the AKDE coordinates are in a two-point equidistant projection (PROJ: +proj=tpeqd) centered on the data. If the input data are projected, the results maintain the input projection.
 
 `occurrence_uds.zip`: a zip archive with one GeoTIFF file per animal
 (`<animal>.tif`) containing its occurrence distribution in raster format.
 Each cell's value is the probability that the animal was located within the
 contour line passing through that cell during the tracking period.
-The coordinates are in the local map projection that ctmm uses for
-the tracking data.
+If the input data are in geographic coordinates (lat/lon), than the AKDE coordinates are in a two-point equidistant projection (PROJ: +proj=tpeqd) centered on the data. If the input data are projected, the results maintain the input projection.
 
 ### Settings
 **Isopleth level(s) (`isopleth_levels`):** The coverage levels of the
@@ -143,7 +131,8 @@ levels, as the contours of nearby levels overlap and their colours become
 similar. No more than two or three levels is recommended.
 
 **Performance:** For large data sets, calculating the occurrence distributions
-may take some time.
+may take some time. If you get an error that it ran out of memory, run individuals 
+with larger tracks individually in separate instances of the same Workflow.
 
 ### Technical details
 The occurrence distributions are calculated with [`ctmm::occurrence()`][1],
