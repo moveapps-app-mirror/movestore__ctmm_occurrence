@@ -45,6 +45,9 @@ attempts to describe the space an animal uses over the long term. The occurrence
 distribution, on the other hand, attempts to describe where an animal may
 have actually been during the observation period itself.
 
+Find in this [cheat-sheet](ctmm_cheat_sheet.pdf) several examples of different types of
+movement tracks and how to determine which tracks are range resident and which are not range resident.
+
 This App is part of a `ctmm` Workflow. You must run the *Fit a
 Continuous-Time Movement Model (ctmm)* App before this one, as its output is
 necessary to calculate the occurrence distributions.
